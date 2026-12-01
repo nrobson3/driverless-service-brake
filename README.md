@@ -1,5 +1,18 @@
 # driverless-service-brake
 
+**A motor that brakes a Formula Student car when nobody is driving, and gets out of the way the moment the driver presses the pedal.** Sizing, mechanism, a 2D finite-element solver, a control simulation and the CAN interface, all in code.
+
+![Manual braking, driverless apply, then driver override](docs/motion_study.gif)
+
+*Motion study: manual braking with the actuator parked, a driverless apply,
+then the driver pressing past the actuator (the slot opens) and the actuator
+backing off.*
+
+```
+pip install -r requirements.txt
+python run_all.py
+```
+
 A driverless service-brake actuator for a Formula Student car, with a manual
 override. I designed it for my Western Formula Racing recruit project in
 October 2026. This repository holds the code behind every number in the
@@ -42,12 +55,6 @@ measured values there and re-run the chain to re-size everything for a real car.
 | Lowest factor of safety (yield) | 4.0 at the inner crank plate's stop lug, by 2D FE. Others: yoke wall 4.8, pull-link 6.1 at its end bridge (4.5 if the peak on the slot flank is counted) |
 | Clearance | 63-pose sweep of the pedal and actuator, 0 clashes |
 | Control | 48 ms 10-90 % rise to 40 bar (the 76 ms to 59 bar is set by the 600 bar/s ramp limit, not the actuator); override detected 94 ms after the driver presses; a 35 bar safe stop 100 ms after commands stop; pressure below 2 bar 36 ms after power loss |
-
-![Manual braking, driverless apply, then driver override](docs/motion_study.gif)
-
-*Motion study: manual braking with the actuator parked, a driverless apply,
-then the driver pressing past the actuator (the slot opens) and the actuator
-backing off.*
 
 ## How it fits together
 
