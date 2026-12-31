@@ -10,7 +10,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DBC = os.path.join(HERE, "can", "wfr_asb_service_brake.dbc")
+DBC = os.path.join(HERE, "can", "asb_service_brake.dbc")
 
 SG = re.compile(r"SG_ (\w+) : (\d+)\|(\d+)@1([+-]) \(([-\d.]+),([-\d.]+)\) \[([-\d.]+)\|([-\d.]+)\]")
 BO = re.compile(r"BO_ (\d+) (\w+): (\d+) (\w+)")

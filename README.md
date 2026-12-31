@@ -14,11 +14,10 @@ python run_all.py
 ```
 
 A driverless service-brake actuator for a Formula Student car, with a manual
-override. I designed it for my Western Formula Racing recruit project in
-October 2026. This repository holds the code behind every number in the
-design: sizing, the mechanism, finite-element checks, hand calculations, a
-closed-loop control simulation, the CAN interface and the Fusion 360 build of
-the CAD.
+override. I designed it in October 2026 as a design study on a reference pedal
+box. This repository holds the code behind every number in the design: sizing,
+the mechanism, finite-element checks, hand calculations, a closed-loop control
+simulation, the CAN interface and the Fusion 360 build of the CAD.
 
 ![Rev D actuator on the reference pedal box](docs/render_hero.png)
 
@@ -37,8 +36,8 @@ constraints: DT.3.1 (driverless system brake), DT.3.2 (emergency brake system),
 DT.2.2 (actuator decoupling), DO.2.3.1 (shutdown circuit), and T.3 brakes, with
 the 2000 N pedal load (T.3.2.2) and the brake over-travel switch (T.3.3).
 
-No team data was available, so the design sits on a **reference pedal box**
-built from typical FSAE numbers:
+No data from a real car was available, so the design sits on a **reference
+pedal box** built from typical FSAE numbers:
 - a 300 kg car;
 - a 5:1 pedal ratio;
 - two 5/8 in master cylinders.
@@ -60,7 +59,7 @@ measured values there and re-run the chain to re-size everything for a real car.
 
 ```
 params.py ── sizing.py ── mechanism.py ──┬── fea_run.py (fe2d.py) ── hand_calcs.py
-                                         ├── make_poses.py ── cad/wfr_cad.py (Fusion)
+                                         ├── make_poses.py ── cad/brake_cad.py (Fusion)
                                          └── control_sim.py
 can/*.dbc ── can_codec.py
 ```
@@ -77,7 +76,7 @@ can/*.dbc ── can_codec.py
 | `control_sim.py` | Two-DOF plant (crank and pedal) with the slot contact, pressure-volume model, current-limited motor and state machine; step, override, command-timeout and power-loss cases |
 | `can_codec.py` | Packs and parses the three vehicle-bus frames (with alive counter and CRC-8), and checks them against the `.dbc` |
 | `make_poses.py` | Poses for the clearance sweep and the motion-study frames |
-| `cad/wfr_cad.py` | Builds the whole Fusion 360 model from `out/mechanism.json`, poses it, checks clearance and exports STEP |
+| `cad/brake_cad.py` | Builds the whole Fusion 360 model from `out/mechanism.json`, poses it, checks clearance and exports STEP |
 
 ## Run it
 
@@ -90,7 +89,7 @@ python -m unittest discover tests
 ```
 
 `run_all.py` runs the chain in order and writes every table, plot and JSON
-result into `out/`. `cad/wfr_cad.py` runs inside Fusion 360 only. Run
+result into `out/`. `cad/brake_cad.py` runs inside Fusion 360 only. Run
 `mechanism.py` first, then load the script from Fusion. Set `BRAKE_REPO` to
 this folder if your loader runs it without a file path.
 
@@ -127,7 +126,7 @@ pedal back and the brake releases.
 
 - It is a design study, not a built part. Nothing has been bench tested.
 - All car numbers are assumptions (see `params.py`). The CAN IDs are
-  placeholders to be aligned with the team's CAN map.
+  placeholders to be aligned with the car's CAN map.
 - Several CubeMars dimensions are marked HOLD until checked against a real
   motor: the flange spigot, bolt patterns and connectors.
 - The finite-element checks are 2D. Out-of-plane effects are covered by the hand

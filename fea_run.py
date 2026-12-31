@@ -26,11 +26,11 @@ MECH = json.load(open(os.path.join(OUT, "mechanism.json")))
 AL6061 = dict(E=68900.0, nu=0.33, Sy=276.0, name="6061-T6")      # MPa
 F_STOP = MECH["stop_link_force_N"]          # motor peak torque at the toggle-side stop
 F_DESIGN = MECH["link_force_max_N"]         # design point incl. 1.25 margin
-LUG_HALF_W, LUG_LEN, STOP_R, SLEEVE_R = 9.0, 36.0, 37.0, 6.0   # as wfr_cad.py (rev C)
+LUG_HALF_W, LUG_LEN, STOP_R, SLEEVE_R = 9.0, 36.0, 37.0, 6.0   # as brake_cad.py (rev C)
 _DELTA = math.degrees(math.asin((LUG_HALF_W + SLEEVE_R) / STOP_R))   # stop lug half-width + collar radius
 R_CONTACT = math.sqrt(STOP_R ** 2 - (LUG_HALF_W + SLEEVE_R) ** 2)    # contact point along the lug axis
 F_LUG = 18.0 / (R_CONTACT / 1000.0)        # motor peak torque reacted entirely by the toggle stop (link slack)
-MECH_LUG_ANGLE = 115.0 - _DELTA - (MECH["phi_park"] + 3.0)  # crank-local lug direction (as in wfr_cad.py)
+MECH_LUG_ANGLE = 115.0 - _DELTA - (MECH["phi_park"] + 3.0)  # crank-local lug direction (as in brake_cad.py)
 MECH_TOGGLE_ANG = MECH["phi_stop"] + MECH_LUG_ANGLE - _DELTA
 
 
@@ -67,7 +67,7 @@ def crank_inner_outline(lug_deg, r_int=3.0):
     hw, L = LUG_HALF_W, LUG_LEN
     arm = Polygon([(hw * uy, -hw * ux), (L * ux + hw * uy, L * uy - hw * ux),
                    (L * ux - hw * uy, L * uy + hw * ux), (-hw * uy, hw * ux)])
-    # notch fill between the pin-boss web and the lug (as wfr_cad.lug_notch_fill)
+    # notch fill between the pin-boss web and the lug (as brake_cad.lug_notch_fill)
     C = (22.0 * ux - hw * uy, 22.0 * uy + hw * ux)
     dx, dy = C[0] - 20.0, C[1]
     d_ = math.hypot(dx, dy)

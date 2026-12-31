@@ -1,4 +1,4 @@
-"""Fusion build for the WFR driverless service brake (concept D) on a REFERENCE pedal box.
+"""Fusion build for the driverless service brake (concept D) on a REFERENCE pedal box.
 
 Executed inside Fusion through a short loader (MCP). Everything is built from
 TemporaryBRepManager primitives into base features, so the model is fully
@@ -8,7 +8,7 @@ Frame (mm): origin on the pedal pivot axis, X forward, Y outboard (actuator
 side), Z up. Fusion works in cm; helpers convert.
 
 Entry points (called by the loader):
-    build(run_id)                 -> (re)builds every component in the WFR document
+    build(run_id)                 -> (re)builds every component in the brake document
     set_pose(theta_deg, phi_deg)  -> moves pedal, crank and link
     clearance_report(...)         -> min distances / interference for actuator parts
 """
@@ -57,7 +57,7 @@ CRANK_OUT = (16.0, 21.0)                # outer crank plate (bolted to motor fla
 YOKE_IN = (-14.0, -4.0)                 # inner yoke plate (outboard bearing), 10 mm
 YOKE_OUT = (MOTOR_Y1, MOTOR_Y1 + 8.0)   # outer yoke plate (motor stator mount)
 
-DOC_ATTR = ("wfr", "doc")
+DOC_ATTR = ("service_brake", "doc")
 
 
 def cm(x):
@@ -227,7 +227,7 @@ def get_doc(create=True):
     if d is None and create:
         d = APP.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
         des = adsk.fusion.Design.cast(d.products.itemByProductType("DesignProductType"))
-        des.attributes.add(DOC_ATTR[0], DOC_ATTR[1], "WFR Service Brake - Reference Pedal Box + Actuator")
+        des.attributes.add(DOC_ATTR[0], DOC_ATTR[1], "Service Brake - Reference Pedal Box + Actuator")
     if d is not None:
         d.activate()
     return d, des
@@ -816,8 +816,8 @@ def export_steps(out_dir, theta_deg=None, phi_deg=None):
     show_all()
     res = []
     # 1) designed parts, each in its own component frame
-    for key, fn in (("yoke", "WFR-SB-140 Actuator yoke bracket.step"), ("crank", "WFR-SB-150 Crank assembly.step"),
-                    ("link", "WFR-SB-160 Slotted pull-link.step"), ("pin", "WFR-SB-120 Pedal pick-up pin.step")):
+    for key, fn in (("yoke", "SB-140 Actuator yoke bracket.step"), ("crank", "SB-150 Crank assembly.step"),
+                    ("link", "SB-160 Slotted pull-link.step"), ("pin", "SB-120 Pedal pick-up pin.step")):
         o = occ_by_name(root, NAMES[key])
         res.append(_export_comp(des, o.component, os.path.join(out_dir, fn)))
     # 2) whole assembly at one pose, as a multi-body part in the pedal-box frame
@@ -830,14 +830,14 @@ def export_steps(out_dir, theta_deg=None, phi_deg=None):
         for i in range(o.bRepBodies.count):
             b = o.bRepBodies.item(i)
             copies.append((f"{NAMES[key]} - {b.name}", TM.copy(b)))
-    occ = _temp_component(root, "WFR-SB-000 Assembly (rest pose)", "WFR-SB-000", copies)
-    res.append(_export_comp(des, occ.component, os.path.join(out_dir, "WFR-SB-000 Assembly rest pose (multibody).step")))
+    occ = _temp_component(root, "SB-000 Assembly (rest pose)", "SB-000", copies)
+    res.append(_export_comp(des, occ.component, os.path.join(out_dir, "SB-000 Assembly rest pose (multibody).step")))
     occ.deleteMe()
     # 3) FEA-ready yoke: the one-piece machined yoke on its own (single solid for SimulationXpress)
     o = occ_by_name(root, NAMES["yoke"])
     yb = TM.copy(_body(o.component, "Actuator yoke"))
-    occ = _temp_component(root, "FEA yoke single body", "WFR-SB-140-FEA", [("Yoke single body", yb)])
-    res.append(_export_comp(des, occ.component, os.path.join(out_dir, "FEA - WFR-SB-140 yoke single body.step")))
+    occ = _temp_component(root, "FEA yoke single body", "SB-140-FEA", [("Yoke single body", yb)])
+    res.append(_export_comp(des, occ.component, os.path.join(out_dir, "FEA - SB-140 yoke single body.step")))
     res.append({"fea_yoke_lumps": yb.lumps.count if hasattr(yb, "lumps") else None})
     occ.deleteMe()
     with open(os.path.join(out_dir, "_export_report.json"), "w", encoding="utf-8") as f:
@@ -845,7 +845,7 @@ def export_steps(out_dir, theta_deg=None, phi_deg=None):
     return res
 
 
-GOLD = "Paint - Metallic (Yellow)"      # WFR gold: every NEW machined part
+GOLD = "Paint - Metallic (Yellow)"      # gold: every NEW machined part
 LOOK_RULES = [
     # (component key, body-name prefix or "*", appearance) - first match wins
     ("keep", "KEEP-OUT driver", "Plastic - Translucent Matte (Blue)"),
@@ -1212,14 +1212,14 @@ def build(run_id):
     root = des.rootComponent
     while root.occurrences.count:
         root.occurrences.item(0).deleteMe()
-    add_component(root, NAMES["box"], pedal_box_bodies(), "WFR-SB-REF-100")
-    add_component(root, NAMES["pedal"], pedal_bodies(), "WFR-SB-REF-110")
-    add_component(root, NAMES["pin"], pin_bodies(), "WFR-SB-120")
-    add_component(root, NAMES["act"], actuator_bodies(), "WFR-SB-PUR-130")
-    add_component(root, NAMES["yoke"], yoke_bodies(), "WFR-SB-140")
-    add_component(root, NAMES["crank"], crank_bodies(), "WFR-SB-150")
-    add_component(root, NAMES["link"], link_bodies(), "WFR-SB-160")
-    add_component(root, NAMES["keep"], keepout_bodies(), "WFR-SB-REF-190")
+    add_component(root, NAMES["box"], pedal_box_bodies(), "SB-REF-100")
+    add_component(root, NAMES["pedal"], pedal_bodies(), "SB-REF-110")
+    add_component(root, NAMES["pin"], pin_bodies(), "SB-120")
+    add_component(root, NAMES["act"], actuator_bodies(), "SB-PUR-130")
+    add_component(root, NAMES["yoke"], yoke_bodies(), "SB-140")
+    add_component(root, NAMES["crank"], crank_bodies(), "SB-150")
+    add_component(root, NAMES["link"], link_bodies(), "SB-160")
+    add_component(root, NAMES["keep"], keepout_bodies(), "SB-REF-190")
     apply_looks(des)
     pose = set_pose(THETA_REST, MECH["phi_park"], capture=True)
     print("built", run_id, pose)

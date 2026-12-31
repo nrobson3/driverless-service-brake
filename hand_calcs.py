@@ -71,7 +71,7 @@ t_cap = T_PRESS_MAX / 0.020
 inner_s = math.hypot(Fr_s / 2, min(Ft_s, t_cap))
 inner_d = math.hypot(Fr_d / 2, min(Ft_d, t_cap))
 
-# stop lug / collar geometry (as wfr_cad.py rev C)
+# stop lug / collar geometry (as brake_cad.py rev C)
 STOP_R, COLLAR_R, LUG_HW = 37.0, 6.0, 9.0
 r_contact = math.sqrt(STOP_R ** 2 - (LUG_HW + COLLAR_R) ** 2)
 F_lug = 18.0 / (r_contact / 1000.0)

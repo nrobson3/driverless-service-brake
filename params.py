@@ -1,8 +1,8 @@
-"""Reference-car parameters for the WFR driverless service brake project.
+"""Reference-car parameters for the driverless service brake project.
 
-Every number here is an ASSUMPTION for a typical FSAE EV (no WFR data was
-available). Each entry carries a short source note so the team can swap in
-measured values. The scripts read their car numbers from here; a few
+Every number here is an ASSUMPTION for a typical FSAE EV (no data from a
+real car was available). Each entry carries a short source note so measured
+values can be swapped in. The scripts read their car numbers from here; a few
 secondary values (the 0.45 warm pad mu, the 0.8 g everyday stop, the pedal
 geometry repeated in hand_calcs.py) are still written in the scripts that use
 them, so check those too when swapping in measured data.

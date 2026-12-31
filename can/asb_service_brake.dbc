@@ -1,4 +1,4 @@
-VERSION "WFR ASB service brake v0.1 (recruit project, IDs are placeholders - align with the WFR CAN map)"
+VERSION "ASB service brake v0.1 (IDs are placeholders - align with the car's CAN map)"
 
 
 NS_ :
